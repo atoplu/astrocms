@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#0f172a"/>
+  <rect x="0" y="390" width="800" height="130" fill="#1e293b"/>
+  <!-- Storage Tower -->
+  <rect x="120" y="130" width="140" height="260" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <rect x="140" y="160" width="100" height="16" rx="2" fill="#94a3b8"/>
+  <rect x="140" y="196" width="100" height="16" rx="2" fill="#94a3b8"/>
+  <rect x="140" y="232" width="100" height="16" rx="2" fill="#94a3b8"/>
+  <rect x="140" y="268" width="100" height="16" rx="2" fill="#ea580c"/>
+  <rect x="140" y="304" width="100" height="16" rx="2" fill="#94a3b8"/>
+  <rect x="140" y="340" width="100" height="16" rx="2" fill="#94a3b8"/>
+  <!-- High Power Laser Line -->
+  <rect x="300" y="210" width="380" height="180" rx="10" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <rect x="330" y="242" width="240" height="90" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="450" y1="242" x2="450" y2="306" stroke="#ea580c" stroke-width="4"/>
+  <circle cx="450" cy="306" r="10" fill="#fde047"/>
+  <!-- Filtration Unit -->
+  <rect x="600" y="170" width="90" height="220" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <rect x="44" y="40" width="176" height="32" rx="16" fill="#1e293b" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="64" y="61" fill="#f8fafc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">ENERJİ · KOCAELİ</text>
+</svg>

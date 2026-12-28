@@ -1,0 +1,141 @@
+---
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Settings,
+  Linkedin,
+  Youtube,
+  Instagram,
+  Facebook,
+  Twitter,
+  MessageCircle,
+} from 'lucide-astro';
+
+const { settings, navItems = [] } = Astro.props;
+const topBar = settings.topBar || {};
+const social = settings.social || {};
+const footer = settings.footer || {};
+
+const socialLinks = [
+  { label: 'LinkedIn', url: social.linkedin, Icon: Linkedin },
+  { label: 'YouTube', url: social.youtube, Icon: Youtube },
+  { label: 'Instagram', url: social.instagram, Icon: Instagram },
+  { label: 'Facebook', url: social.facebook, Icon: Facebook },
+  { label: 'X / Twitter', url: social.twitter, Icon: Twitter },
+  { label: 'WhatsApp', url: social.whatsapp, Icon: MessageCircle },
+].filter((item) => item.url);
+---
+
+<footer class="bg-[var(--color-primary)] text-slate-300 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-flex items-center gap-3 mb-4">
+          {settings.logo && (
+            <img
+              src={settings.logo}
+              alt={settings.siteName}
+              class="w-10 h-10 rounded-lg bg-white/5 p-0.5"
+              width="40"
+              height="40"
+            />
+          )}
+          <span class="text-xl font-bold text-white tracking-tight">
+            {settings.companyLegalName || settings.siteName}
+          </span>
+        </a>
+        <p class="text-slate-400 text-sm leading-relaxed max-w-md mb-6">
+          {footer.description || settings.tagline}
+        </p>
+
+        {socialLinks.length > 0 && (
+          <div class="flex items-center gap-2">
+            {socialLinks.map(({ label, url, Icon }) => (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all"
+              >
+                <Icon class="w-4 h-4" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+          Hızlı Bağlantılar
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.url} class="text-slate-400 hover:text-[var(--color-accent)] transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/kalite-politikamiz" class="text-slate-400 hover:text-[var(--color-accent)] transition-colors">
+              Kalite Politikamız
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+          İletişim
+        </h3>
+        <ul class="space-y-3 text-sm text-slate-400">
+          {topBar.address && (
+            <li class="flex items-start gap-2.5">
+              <MapPin class="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+              <span>{topBar.address}</span>
+            </li>
+          )}
+          {topBar.phone && (
+            <li class="flex items-center gap-2.5">
+              <Phone class="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <a href={`tel:${topBar.phone.replace(/[^+\d]/g, '')}`} class="hover:text-white transition-colors">
+                {topBar.phone}
+              </a>
+            </li>
+          )}
+          {topBar.email && (
+            <li class="flex items-center gap-2.5">
+              <Mail class="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <a href={`mailto:${topBar.email}`} class="hover:text-white transition-colors">
+                {topBar.email}
+              </a>
+            </li>
+          )}
+          {topBar.hours && (
+            <li class="flex items-center gap-2.5">
+              <Clock class="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <span>{topBar.hours}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>{footer.copyright}</p>
+      <a
+        href="/admin"
+        class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+      >
+        <Settings class="w-3.5 h-3.5" />
+        <span>İçerik Yönetim Paneli</span>
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)
+);
+---
+
+<BaseLayout
+  title="Referans Projeler"
+  description="Otomotiv, havacılık ve enerji sektörlerinde tamamladığımız anahtar teslim endüstriyel kurulumlar."
+>
+  <section class="bg-[var(--color-primary)] text-white py-14 sm:py-16 relative overflow-hidden">
+    <div class="absolute inset-0 industrial-grid opacity-30"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+        Saha Uygulamaları & Galeri
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">Referans Projelerimiz</h1>
+      <p class="text-slate-300 max-w-2xl">
+        Türkiye ve Avrupa genelinde başarıyla devreye aldığımız anahtar teslim üretim hatları ve mühendislik projeleri.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

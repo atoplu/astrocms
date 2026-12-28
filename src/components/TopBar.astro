@@ -1,0 +1,73 @@
+---
+import {
+  Phone,
+  Mail,
+  Clock,
+  Linkedin,
+  Youtube,
+  Instagram,
+  Facebook,
+  Twitter,
+  MessageCircle,
+} from 'lucide-astro';
+
+const { settings } = Astro.props;
+const topBar = settings.topBar || {};
+const social = settings.social || {};
+
+const socialLinks = [
+  { key: 'linkedin', label: 'LinkedIn', url: social.linkedin, Icon: Linkedin },
+  { key: 'youtube', label: 'YouTube', url: social.youtube, Icon: Youtube },
+  { key: 'instagram', label: 'Instagram', url: social.instagram, Icon: Instagram },
+  { key: 'facebook', label: 'Facebook', url: social.facebook, Icon: Facebook },
+  { key: 'twitter', label: 'X / Twitter', url: social.twitter, Icon: Twitter },
+  { key: 'whatsapp', label: 'WhatsApp', url: social.whatsapp, Icon: MessageCircle },
+].filter((item) => item.url);
+---
+
+<div class="bg-[var(--color-primary)] text-slate-200 border-b border-white/10 text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      {topBar.phone && (
+        <a
+          href={`tel:${topBar.phone.replace(/[^+\d]/g, '')}`}
+          class="inline-flex items-center gap-1.5 hover:text-[var(--color-accent)] transition-colors"
+        >
+          <Phone class="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <span>{topBar.phone}</span>
+        </a>
+      )}
+      {topBar.email && (
+        <a
+          href={`mailto:${topBar.email}`}
+          class="inline-flex items-center gap-1.5 hover:text-[var(--color-accent)] transition-colors"
+        >
+          <Mail class="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <span>{topBar.email}</span>
+        </a>
+      )}
+      {topBar.hours && (
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+          <Clock class="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <span>{topBar.hours}</span>
+        </span>
+      )}
+    </div>
+
+    {socialLinks.length > 0 && (
+      <div class="flex items-center gap-2.5">
+        {socialLinks.map(({ label, url, Icon }) => (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            class="text-slate-300 hover:text-[var(--color-accent)] transition-colors p-1"
+          >
+            <Icon class="w-3.5 h-3.5" />
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</div>

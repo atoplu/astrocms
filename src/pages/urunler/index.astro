@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+const products = (await getCollection('products', ({ data }) => !data.draft)).sort(
+  (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)
+);
+
+const categories = [...new Set(products.map((p) => p.data.category))];
+---
+
+<BaseLayout
+  title="Ürün Kataloğu"
+  description="CNC işleme merkezleri, hidrolik presler ve fiber lazer kesim sistemlerimizi inceleyin."
+>
+  <section class="bg-[var(--color-primary)] text-white py-14 sm:py-16 relative overflow-hidden">
+    <div class="absolute inset-0 industrial-grid opacity-30"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+        Makine & Otomasyon Kataloğu
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">Ürünlerimiz</h1>
+      <p class="text-slate-300 max-w-2xl">
+        Yüksek hassasiyet, enerji verimliliği ve uzun ömürlü gövde mimarisiyle tasarlanmış endüstriyel üretim makinelerimiz.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <!-- Category Filter Tabs -->
+    {categories.length > 1 && (
+      <div class="flex flex-wrap items-center gap-2 mb-10" role="tablist" aria-label="Kategori Filtresi">
+        <button
+          type="button"
+          data-category="all"
+          class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
+        >
+          Tümü ({products.length})
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-category={cat}
+            class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {products.map((product) => (
+        <div class="product-item" data-category={product.data.category}>
+          <ProductCard product={product} />
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.product-item');
+
+  const activeClasses = ['bg-[var(--color-primary)]', 'text-white', 'border-[var(--color-primary)]'];
+  const inactiveClasses = ['bg-white', 'text-slate-700', 'border-slate-200'];
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-category');
+
+      buttons.forEach((b) => {
+        b.classList.remove(...activeClasses);
+        b.classList.add(...inactiveClasses);
+      });
+      btn.classList.remove(...inactiveClasses);
+      btn.classList.add(...activeClasses);
+
+      items.forEach((item) => {
+        const match = selected === 'all' || item.getAttribute('data-category') === selected;
+        item.classList.toggle('hidden', !match);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,277 @@
+# Sveltia CMS Yapılandırması (Git-based CMS, Veritabanısız)
+# Üretim ortamında GitHub OAuth için Cloudflare Workers üzerinde çalışan
+# sveltia-cms-auth proxy servisi kurulması önerilir:
+# https://github.com/sveltia/sveltia-cms-auth
+#
+# Yerel ortamda "Work with Local Repository" seçeneğiyle
+# doğrudan klasör üzerinden içerik düzenleyebilirsiniz.
+
+backend:
+  name: github
+  repo: atoplu/astrocms
+  branch: main
+  # Cloudflare Worker OAuth proxy URL'inizi kurduktan sonra aşağıdaki satırı açın:
+  # base_url: https://sveltia-cms-auth.KULLANICI.workers.dev
+
+local_backend: true
+logo_url: /uploads/logo.svg
+
+locale: tr
+site_url: https://ornek-domain.com
+display_url: https://ornek-domain.com
+
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ---------------------------------------------------------------------------
+  # 1. GENEL SİTE AYARLARI, RENKLER, ANASAYFA HERO VE MENÜ
+  # ---------------------------------------------------------------------------
+  - name: settings
+    label: "Site Ayarları"
+    description: "Renk paleti, üst bar iletişim bilgileri, sosyal medya linkleri, anasayfa hero ve navigasyon menüsü."
+    files:
+      - name: general
+        label: "Genel Ayarlar, Renkler & İletişim"
+        file: "src/content/settings/general.json"
+        fields:
+          - { label: "Site Adı", name: "siteName", widget: "string" }
+          - { label: "Şirket Resmi Unvanı", name: "companyLegalName", widget: "string" }
+          - { label: "Slogan", name: "tagline", widget: "string" }
+          - { label: "Logo", name: "logo", widget: "image" }
+
+          - label: "SEO Varsayılanları"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Varsayılan Başlık", name: "title", widget: "string" }
+              - { label: "Varsayılan Açıklama", name: "description", widget: "text" }
+
+          - label: "Site Renkleri"
+            name: "colors"
+            widget: "object"
+            summary: "Birincil: {{fields.primary}} | Vurgu: {{fields.accent}}"
+            fields:
+              - { label: "Birincil Renk (Primary)", name: "primary", widget: "color", default: "#0f172a" }
+              - { label: "İkincil Renk (Secondary)", name: "secondary", widget: "color", default: "#1e293b" }
+              - { label: "Vurgu Rengi (Accent)", name: "accent", widget: "color", default: "#ea580c" }
+              - { label: "Arka Plan Yüzey Rengi (Surface)", name: "surface", widget: "color", default: "#f8fafc" }
+              - { label: "Ana Metin Rengi (Text)", name: "text", widget: "color", default: "#0f172a" }
+
+          - label: "Üst Bar İletişim Bilgileri"
+            name: "topBar"
+            widget: "object"
+            fields:
+              - { label: "Telefon", name: "phone", widget: "string" }
+              - { label: "E-posta", name: "email", widget: "string" }
+              - { label: "Çalışma Saatleri", name: "hours", widget: "string" }
+              - { label: "Adres", name: "address", widget: "string" }
+
+          - label: "Sosyal Medya Linkleri"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "LinkedIn", name: "linkedin", widget: "string", required: false }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "Instagram", name: "instagram", widget: "string", required: false }
+              - { label: "Facebook", name: "facebook", widget: "string", required: false }
+              - { label: "X / Twitter", name: "twitter", widget: "string", required: false }
+              - { label: "WhatsApp", name: "whatsapp", widget: "string", required: false }
+
+          - label: "Alt Bilgi (Footer)"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Kısa Firma Açıklaması", name: "description", widget: "text" }
+              - { label: "Telif Hakkı Metni", name: "copyright", widget: "string" }
+
+      - name: home
+        label: "Anasayfa İçeriği & Hero Bölümü"
+        file: "src/content/settings/home.json"
+        fields:
+          - label: "Hero Bölümü"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Üst Rozet Metni", name: "badge", widget: "string", required: false }
+              - { label: "Ana Başlık", name: "title", widget: "string" }
+              - { label: "Alt Açıklama", name: "subtitle", widget: "text" }
+              - { label: "Birincil Buton Yazısı", name: "primaryCtaText", widget: "string" }
+              - { label: "Birincil Buton Linki", name: "primaryCtaLink", widget: "string" }
+              - { label: "İkincil Buton Yazısı", name: "secondaryCtaText", widget: "string", required: false }
+              - { label: "İkincil Buton Linki", name: "secondaryCtaLink", widget: "string", required: false }
+              - { label: "Hero Görseli", name: "image", widget: "image" }
+
+          - label: "İstatistik Bandı"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Değer (ör: 28+)", name: "value", widget: "string" }
+              - { label: "Etiket", name: "label", widget: "string" }
+
+          - label: "Kurumsal Özet Bölümü"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Rozet", name: "badge", widget: "string" }
+              - { label: "Başlık", name: "title", widget: "string" }
+              - { label: "Açıklama", name: "description", widget: "text" }
+              - label: "Öne Çıkan Maddeler"
+                name: "highlights"
+                widget: "list"
+                field: { label: "Madde", name: "item", widget: "string" }
+              - { label: "Görsel", name: "image", widget: "image" }
+              - { label: "Buton Yazısı", name: "ctaText", widget: "string" }
+              - { label: "Buton Linki", name: "ctaLink", widget: "string" }
+
+          - label: "Neden Biz? (Avantajlar)"
+            name: "features"
+            widget: "list"
+            fields:
+              - { label: "Başlık", name: "title", widget: "string" }
+              - { label: "Açıklama", name: "description", widget: "text" }
+              - label: "İkon"
+                name: "icon"
+                widget: "select"
+                options: ["zap", "crosshair", "cpu", "shield", "award", "wrench", "target", "check-circle"]
+                default: "zap"
+
+          - label: "Alt Teklif Bandı (CTA)"
+            name: "ctaBand"
+            widget: "object"
+            fields:
+              - { label: "Başlık", name: "title", widget: "string" }
+              - { label: "Alt Metin", name: "subtitle", widget: "text" }
+              - { label: "Buton Yazısı", name: "buttonText", widget: "string" }
+              - { label: "Buton Linki", name: "buttonLink", widget: "string" }
+
+      - name: navigation
+        label: "Üst Menü Linkleri"
+        file: "src/content/settings/navigation.json"
+        fields:
+          - label: "Menü Öğeleri"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}} → {{fields.url}}"
+            fields:
+              - { label: "Menü Başlığı", name: "label", widget: "string" }
+              - { label: "Bağlantı Adresi (URL)", name: "url", widget: "string" }
+
+  # ---------------------------------------------------------------------------
+  # 2. ÜRÜN / MAKİNE KATALOĞU
+  # ---------------------------------------------------------------------------
+  - name: products
+    label: "Ürünler / Makineler"
+    label_singular: "Ürün"
+    folder: "src/content/products"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{sku}})"
+    fields:
+      - { label: "Ürün Adı", name: "title", widget: "string" }
+      - { label: "Model / SKU Kodu", name: "sku", widget: "string" }
+      - { label: "Kategori", name: "category", widget: "string" }
+      - { label: "Kısa Özet", name: "summary", widget: "text" }
+      - { label: "Kapak Görseli", name: "image", widget: "image" }
+      - label: "Galeri Görselleri"
+        name: "gallery"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Görsel", name: "image", widget: "image" }
+          - { label: "Alt Metin", name: "alt", widget: "string", default: "" }
+      - label: "Teknik Özellikler"
+        name: "specs"
+        widget: "list"
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - { label: "Özellik Adı", name: "label", widget: "string" }
+          - { label: "Değer", name: "value", widget: "string" }
+      - label: "Öne Çıkan Avantajlar"
+        name: "highlights"
+        widget: "list"
+        required: false
+        field: { label: "Madde", name: "item", widget: "string" }
+      - { label: "Teknik Katalog PDF", name: "catalogPdf", widget: "file", required: false }
+      - { label: "Anasayfada Öne Çıkar", name: "featured", widget: "boolean", default: false }
+      - { label: "Sıralama", name: "order", widget: "number", value_type: "int", default: 0 }
+      - { label: "Taslak (Yayından Gizle)", name: "draft", widget: "boolean", default: false }
+      - { label: "Detaylı Açıklama", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------------------
+  # 3. REFERANS PROJELER / GALERİ
+  # ---------------------------------------------------------------------------
+  - name: projects
+    label: "Referans Projeler"
+    label_singular: "Proje"
+    folder: "src/content/projects"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{client}} ({{year}})"
+    fields:
+      - { label: "Proje Başlığı", name: "title", widget: "string" }
+      - { label: "Müşteri / Kurum", name: "client", widget: "string" }
+      - { label: "Lokasyon", name: "location", widget: "string" }
+      - { label: "Yıl", name: "year", widget: "number", value_type: "int" }
+      - { label: "Sektör", name: "sector", widget: "string" }
+      - { label: "Kısa Özet", name: "summary", widget: "text" }
+      - { label: "Kapak Görseli", name: "image", widget: "image" }
+      - label: "Galeri Görselleri"
+        name: "gallery"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Görsel", name: "image", widget: "image" }
+          - { label: "Alt Metin", name: "alt", widget: "string", default: "" }
+      - label: "Proje Metrikleri"
+        name: "metrics"
+        widget: "list"
+        required: false
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - { label: "Metrik Adı", name: "label", widget: "string" }
+          - { label: "Değer", name: "value", widget: "string" }
+      - { label: "Anasayfada Öne Çıkar", name: "featured", widget: "boolean", default: false }
+      - { label: "Sıralama", name: "order", widget: "number", value_type: "int", default: 0 }
+      - { label: "Proje Detayları", name: "body", widget: "markdown" }
+
+  # ---------------------------------------------------------------------------
+  # 4. SINIRSIZ ÖZEL (CUSTOM) SAYFALAR
+  # ---------------------------------------------------------------------------
+  - name: pages
+    label: "Özel Sayfalar"
+    label_singular: "Sayfa"
+    description: "Sınırsız sayıda kurumsal veya kampanya sayfası oluşturun. Dosya adı sayfa URL'ini belirler (ör: hakkimizda -> /hakkimizda)."
+    folder: "src/content/pages"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} (/{{slug}})"
+    fields:
+      - { label: "Sayfa Başlığı", name: "title", widget: "string" }
+      - { label: "SEO Açıklaması", name: "description", widget: "text" }
+      - { label: "Üst Banner Alt Başlık", name: "heroSubtitle", widget: "string", required: false }
+      - { label: "Üst Banner Görseli", name: "heroImage", widget: "image", required: false }
+      - { label: "Üst Menüde Göster", name: "showInNav", widget: "boolean", default: false }
+      - { label: "Menü Sırası", name: "navOrder", widget: "number", value_type: "int", default: 99 }
+      - label: "Öne Çıkan Kart Bölümleri"
+        name: "sections"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Başlık", name: "title", widget: "string" }
+          - { label: "Metin", name: "text", widget: "text" }
+          - label: "İkon"
+            name: "icon"
+            widget: "select"
+            required: false
+            options: ["target", "eye", "cpu", "award", "shield", "check-circle", "map-pin", "phone", "wrench", "zap"]
+      - { label: "Taslak (Yayından Gizle)", name: "draft", widget: "boolean", default: false }
+      - { label: "Sayfa İçeriği", name: "body", widget: "markdown" }

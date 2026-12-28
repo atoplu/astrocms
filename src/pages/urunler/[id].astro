@@ -1,0 +1,140 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, CheckCircle2, FileDown, Phone, ArrowRight } from 'lucide-astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({ data }) => !data.draft);
+  return products.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const { title, sku, category, summary, image, gallery = [], specs = [], highlights = [], catalogPdf } = product.data;
+---
+
+<BaseLayout title={title} description={summary} image={image}>
+  <!-- Breadcrumb Header -->
+  <section class="bg-[var(--color-primary)] text-white py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href="/urunler"
+        class="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-[var(--color-accent)] transition-colors mb-5"
+      >
+        <ArrowLeft class="w-4 h-4" />
+        <span>Ürün Kataloğuna Dön</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span class="px-3 py-1 rounded-full bg-[var(--color-accent)] text-white text-xs font-semibold">
+          {category}
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 font-mono text-xs border border-white/15">
+          SKU: {sku}
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-4xl">
+        {title}
+      </h1>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Image & Prose -->
+      <div class="lg:col-span-7 space-y-10">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[var(--color-secondary)]">
+          <img src={image} alt={title} class="w-full h-auto object-cover" />
+        </div>
+
+        {gallery.length > 0 && (
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {gallery.map((g) => (
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/10]">
+                <img src={g.image} alt={g.alt || title} loading="lazy" class="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+          <article class="prose prose-slate max-w-none prose-headings:text-[var(--color-primary)] prose-a:text-[var(--color-accent)]">
+            <Content />
+          </article>
+        </div>
+      </div>
+
+      <!-- Sticky Specs & CTA -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">{summary}</p>
+
+          {highlights.length > 0 && (
+            <div class="mb-6">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--color-primary)] mb-3">
+                Öne Çıkan Özellikler
+              </h2>
+              <ul class="space-y-2.5">
+                {highlights.map((item) => (
+                  <li class="flex items-start gap-2 text-sm text-slate-700">
+                    <CheckCircle2 class="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="flex flex-col gap-3">
+            <a
+              href="/iletisim"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:brightness-95 transition-all"
+            >
+              <Phone class="w-4 h-4" />
+              <span>Bu Model İçin Teklif Alın</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            {catalogPdf && (
+              <a
+                href={catalogPdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 text-[var(--color-primary)] font-semibold text-sm hover:bg-slate-200 transition-colors"
+              >
+                <FileDown class="w-4 h-4" />
+                <span>Teknik Katalog (PDF) İndir</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {specs.length > 0 && (
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="px-6 py-4 bg-[var(--color-primary)] text-white">
+              <h2 class="text-sm font-bold uppercase tracking-wider">Teknik Özellikler</h2>
+            </div>
+            <table class="w-full text-sm">
+              <tbody class="divide-y divide-slate-100">
+                {specs.map((spec) => (
+                  <tr class="hover:bg-slate-50 transition-colors">
+                    <th scope="row" class="px-6 py-3.5 text-left font-medium text-slate-500 w-1/2">
+                      {spec.label}
+                    </th>
+                    <td class="px-6 py-3.5 text-right font-semibold text-[var(--color-primary)]">
+                      {spec.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,263 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight, CheckCircle2, Phone } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import DynamicIcon from '../components/DynamicIcon.astro';
+import { getHomeSettings, getSiteSettings } from '../lib/settings.js';
+
+const settings = await getSiteSettings();
+const home = await getHomeSettings();
+const hero = home.hero || {};
+const stats = home.stats || [];
+const about = home.about || {};
+const features = home.features || [];
+const ctaBand = home.ctaBand || {};
+
+const allProducts = await getCollection('products', ({ data }) => !data.draft);
+const featuredProducts = allProducts
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+  .filter((p) => p.data.featured)
+  .slice(0, 3);
+const displayProducts = featuredProducts.length > 0 ? featuredProducts : allProducts.slice(0, 3);
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+  .filter((p) => p.data.featured)
+  .slice(0, 3);
+const displayProjects = featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="relative bg-[var(--color-primary)] text-white overflow-hidden">
+    <div class="absolute inset-0 industrial-grid opacity-40"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[var(--color-accent)]/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          {hero.badge && (
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 mb-6">
+              <span class="w-2 h-2 rounded-full bg-[var(--color-accent)]"></span>
+              <span>{hero.badge}</span>
+            </div>
+          )}
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.1] tracking-tight text-white mb-6">
+            {hero.title}
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+            {hero.subtitle}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href={hero.primaryCtaLink || '/urunler'}
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm sm:text-base hover:brightness-95 transition-all shadow-lg shadow-black/25"
+            >
+              <span>{hero.primaryCtaText || 'Ürünleri İncele'}</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+
+            {hero.secondaryCtaText && (
+              <a
+                href={hero.secondaryCtaLink || '/iletisim'}
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm sm:text-base hover:bg-white/15 transition-all"
+              >
+                <Phone class="w-4 h-4 text-[var(--color-accent)]" />
+                <span>{hero.secondaryCtaText}</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[var(--color-secondary)]">
+            <img
+              src={hero.image || '/uploads/hero-factory.svg'}
+              alt={hero.title || settings.siteName}
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Band -->
+  {stats.length > 0 && (
+    <section class="relative -mt-6 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+        {stats.map((stat) => (
+          <div class="bg-white px-6 py-6 sm:py-7 text-center">
+            <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--color-accent)] tracking-tight">
+              {stat.value}
+            </div>
+            <div class="mt-1 text-xs sm:text-sm font-medium text-slate-600">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Featured Products -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+          Ürün & Makine Kataloğu
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[var(--color-primary)]">
+          Öne Çıkan Üretim Sistemleri
+        </h2>
+      </div>
+      <a
+        href="/urunler"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+      >
+        <span>Tüm Ürünleri Gör</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {displayProducts.map((product) => (
+        <ProductCard product={product} />
+      ))}
+    </div>
+  </section>
+
+  <!-- About Summary -->
+  {about.title && (
+    <section class="bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-[var(--color-secondary)]">
+              <img
+                src={about.image || '/uploads/project-auto.svg'}
+                alt={about.title}
+                loading="lazy"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+              {about.badge}
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[var(--color-primary)] mb-4">
+              {about.title}
+            </h2>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              {about.description}
+            </p>
+
+            {about.highlights?.length > 0 && (
+              <ul class="space-y-3 mb-8">
+                {about.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 font-medium">
+                    <CheckCircle2 class="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <a
+              href={about.ctaLink || '/hakkimizda'}
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--color-primary)] text-white text-sm font-semibold hover:bg-[var(--color-secondary)] transition-colors"
+            >
+              <span>{about.ctaText || 'Detaylı Bilgi'}</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Why Us / Features -->
+  {features.length > 0 && (
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+          Mühendislik Farkımız
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-[var(--color-primary)]">
+          Neden {settings.siteName}?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {features.map((feature) => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg hover:border-[var(--color-accent)]/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)] flex items-center justify-center mb-4">
+              <DynamicIcon name={feature.icon} class="w-6 h-6" />
+            </div>
+            <h3 class="text-lg font-bold text-[var(--color-primary)] mb-2">{feature.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Featured Projects -->
+  {displayProjects.length > 0 && (
+    <section class="bg-slate-100/80 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+              Referanslar & Saha Uygulamaları
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-[var(--color-primary)]">
+              Tamamlanan Projelerimiz
+            </h2>
+          </div>
+          <a
+            href="/projeler"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+          >
+            <span>Tüm Referansları Gör</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {displayProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA Band -->
+  {ctaBand.title && (
+    <section class="bg-[var(--color-secondary)] text-white relative overflow-hidden">
+      <div class="absolute inset-0 industrial-grid opacity-25"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+          {ctaBand.title}
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+          {ctaBand.subtitle}
+        </p>
+        <a
+          href={ctaBand.buttonLink || '/iletisim'}
+          class="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[var(--color-accent)] text-white font-semibold hover:brightness-95 transition-all shadow-lg"
+        >
+          <span>{ctaBand.buttonText || 'İletişime Geçin'}</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+    </section>
+  )}
+</BaseLayout>

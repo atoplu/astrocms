@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "badge": "ISO 9001:2015 & CE Sertifikalı Üretim",
+    "title": "Sanayinin Gücünü Hassas Mühendislikle Buluşturuyoruz",
+    "subtitle": "Yüksek verimli CNC işleme merkezleri, ağır hizmet hidrolik presleri ve otomatik fiber lazer kesim sistemleriyle üretim kapasitenizi bir üst seviyeye taşıyın.",
+    "primaryCtaText": "Ürün Kataloğunu İncele",
+    "primaryCtaLink": "/urunler",
+    "secondaryCtaText": "Teklif Alın",
+    "secondaryCtaLink": "/iletisim",
+    "image": "/uploads/hero-factory.svg"
+  },
+  "stats": [
+    {
+      "value": "28+",
+      "label": "Yıllık Mühendislik Deneyimi"
+    },
+    {
+      "value": "450+",
+      "label": "Kurulu Endüstriyel Makine"
+    },
+    {
+      "value": "18",
+      "label": "Ülkeye İhracat Ağı"
+    },
+    {
+      "value": "7/24",
+      "label": "Yerinde Teknik Servis"
+    }
+  ],
+  "about": {
+    "badge": "Kurumsal Yetkinlik",
+    "title": "Fikirden Anahtar Teslim Üretim Hattına",
+    "description": "Bursa OSB'deki 14.000 m² kapalı üretim tesisimizde; tasarım, analiz, otomasyon ve devreye alma süreçlerinin tamamını kendi mühendislik kadromuzla gerçekleştiriyoruz.",
+    "highlights": [
+      "Finite Element Analysis (FEA) ile doğrulanmış ağır gövde tasarımı",
+      "Siemens ve Fanuc CNC kontrol üniteleriyle tam entegrasyon",
+      "Yedek parça garantisi ve uzaktan arıza teşhis altyapısı",
+      "Müşteriye özel fikstür, robotik besleme ve yazılım geliştirme"
+    ],
+    "image": "/uploads/project-auto.svg",
+    "ctaText": "Hakkımızda Daha Fazla",
+    "ctaLink": "/hakkimizda"
+  },
+  "features": [
+    {
+      "title": "Yüksek Enerji Verimliliği",
+      "description": "Servo-hidrolik tahrik ve akıllı bekleme modları sayesinde geleneksel sistemlere göre %35'e varan enerji tasarrufu.",
+      "icon": "zap"
+    },
+    {
+      "title": "Mikron Seviyesinde Hassasiyet",
+      "description": "Isıl işlem görmüş gerilimsiz çelik konstrüksiyon ve lineer kızak teknolojisiyle uzun yıllar stabil tolerans.",
+      "icon": "crosshair"
+    },
+    {
+      "title": "Endüstri 4.0 Hazır Altyapı",
+      "description": "OPC-UA ve MQTT protokolleriyle fabrika ERP/MES sistemlerine anlık üretim, enerji ve bakım verisi aktarımı.",
+      "icon": "cpu"
+    },
+    {
+      "title": "Hızlı Servis & Yedek Parça",
+      "description": "Türkiye geneli mobil servis ekipleri ve kritik stok politikasıyla minimum duruş süresi güvencesi.",
+      "icon": "shield"
+    }
+  ],
+  "ctaBand": {
+    "title": "Üretim Hattınız İçin En Doğru Çözümü Birlikte Tasarlayalım",
+    "subtitle": "Teknik şartnamenizi paylaşın; mühendislik ekibimiz 24 saat içinde özel kapasite analizi ve teklif sunsun.",
+    "buttonText": "Ücretsiz Keşif ve Teklif İsteyin",
+    "buttonLink": "/iletisim"
+  }
+}

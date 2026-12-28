@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#0f172a"/>
+  <rect x="0" y="390" width="800" height="130" fill="#1e293b"/>
+  <!-- Cleanroom Bay Grid -->
+  <rect x="80" y="130" width="640" height="260" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <!-- 3 Synchronized Cells -->
+  <rect x="116" y="180" width="166" height="186" rx="8" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="317" y="180" width="166" height="186" rx="8" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="518" y="180" width="166" height="186" rx="8" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Pallet Rail -->
+  <rect x="116" y="330" width="568" height="14" rx="4" fill="#ea580c"/>
+  <!-- Precision Windows -->
+  <rect x="140" y="210" width="118" height="84" rx="6" fill="#0f172a"/>
+  <rect x="341" y="210" width="118" height="84" rx="6" fill="#0f172a"/>
+  <rect x="542" y="210" width="118" height="84" rx="6" fill="#0f172a"/>
+  <!-- Crosshairs -->
+  <circle cx="199" cy="252" r="18" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="400" cy="252" r="18" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="601" cy="252" r="18" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="44" y="40" width="194" height="32" rx="16" fill="#1e293b" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="64" y="61" fill="#f8fafc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">HAVACILIK · ANKARA</text>
+</svg>

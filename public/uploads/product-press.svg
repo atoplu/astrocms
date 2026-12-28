@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <pattern id="p2" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#334155" stroke-width="0.8" stroke-opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="url(#g2)"/>
+  <rect width="800" height="520" fill="url(#p2)"/>
+  <!-- Heavy Frame -->
+  <rect x="210" y="76" width="380" height="350" rx="10" fill="#334155" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="255" y="138" width="290" height="226" rx="6" fill="#0f172a"/>
+  <!-- Hydraulic Cylinders -->
+  <rect x="285" y="54" width="60" height="60" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="455" y="54" width="60" height="60" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="303" y="114" width="24" height="84" fill="#cbd5e1"/>
+  <rect x="473" y="114" width="24" height="84" fill="#cbd5e1"/>
+  <!-- Moving Ram -->
+  <rect x="268" y="198" width="264" height="46" rx="4" fill="#ea580c"/>
+  <!-- Die Set -->
+  <rect x="315" y="244" width="170" height="24" rx="2" fill="#94a3b8"/>
+  <rect x="315" y="294" width="170" height="34" rx="2" fill="#64748b"/>
+  <!-- Bolster -->
+  <rect x="268" y="328" width="264" height="36" rx="4" fill="#475569"/>
+  <!-- Light Curtain -->
+  <line x1="234" y1="150" x2="234" y2="355" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8"/>
+  <line x1="566" y1="150" x2="566" y2="355" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8"/>
+  <!-- Side Power Unit -->
+  <rect x="612" y="276" width="90" height="150" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <circle cx="657" cy="322" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Base Plate -->
+  <rect x="170" y="426" width="460" height="26" rx="4" fill="#0b1120"/>
+  <!-- Label -->
+  <rect x="44" y="40" width="146" height="32" rx="16" fill="#0f172a" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="64" y="61" fill="#f8fafc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">HDP-800 · 800T</text>
+</svg>

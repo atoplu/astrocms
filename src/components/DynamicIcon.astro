@@ -1,0 +1,37 @@
+---
+import {
+  Zap,
+  Crosshair,
+  Cpu,
+  ShieldCheck,
+  Award,
+  Wrench,
+  Target,
+  Eye,
+  CheckCircle2,
+  MapPin,
+  Phone,
+  Factory,
+} from 'lucide-astro';
+
+const { name = 'zap', class: className = 'w-6 h-6' } = Astro.props;
+
+const icons = {
+  zap: Zap,
+  crosshair: Crosshair,
+  cpu: Cpu,
+  shield: ShieldCheck,
+  award: Award,
+  wrench: Wrench,
+  target: Target,
+  eye: Eye,
+  'check-circle': CheckCircle2,
+  'map-pin': MapPin,
+  phone: Phone,
+  factory: Factory,
+};
+
+const IconComponent = icons[name] || Zap;
+---
+
+<IconComponent class={className} aria-hidden="true" />

@@ -1,0 +1,35 @@
+{
+  "siteName": "DemirMak Endüstriyel Makine",
+  "companyLegalName": "DemirMak Endüstriyel Makine A.Ş.",
+  "tagline": "Yüksek Hassasiyetli Endüstriyel Üretim Sistemleri",
+  "logo": "/uploads/logo.svg",
+  "seo": {
+    "title": "DemirMak Endüstriyel Makine A.Ş. | CNC, Pres ve Lazer Sistemleri",
+    "description": "Otomotiv, havacılık ve enerji sektörleri için yerli mühendislik ürünü CNC işleme merkezleri, hidrolik presler ve fiber lazer kesim sistemleri."
+  },
+  "colors": {
+    "primary": "#0f172a",
+    "secondary": "#1e293b",
+    "accent": "#ea580c",
+    "surface": "#f8fafc",
+    "text": "#0f172a"
+  },
+  "topBar": {
+    "phone": "+90 (224) 440 12 34",
+    "email": "satis@demirmak.com.tr",
+    "hours": "Pzt - Cum: 08:30 - 18:00",
+    "address": "Bursa Organize Sanayi Bölgesi, Nilüfer / Bursa"
+  },
+  "social": {
+    "linkedin": "https://linkedin.com",
+    "youtube": "https://youtube.com",
+    "instagram": "https://instagram.com",
+    "facebook": "https://facebook.com",
+    "twitter": "https://x.com",
+    "whatsapp": "https://wa.me/902244401234"
+  },
+  "footer": {
+    "description": "1998'den bu yana sanayi tesisleri için anahtar teslim üretim hatları, hassas talaşlı imalat makineleri ve 7/24 teknik servis desteği sunuyoruz.",
+    "copyright": "© 2026 DemirMak Endüstriyel Makine A.Ş. Tüm hakları saklıdır."
+  }
+}

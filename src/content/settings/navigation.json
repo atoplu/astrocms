@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "label": "Anasayfa",
+      "url": "/"
+    },
+    {
+      "label": "Ürünler",
+      "url": "/urunler"
+    },
+    {
+      "label": "Referanslar",
+      "url": "/projeler"
+    },
+    {
+      "label": "Hakkımızda",
+      "url": "/hakkimizda"
+    },
+    {
+      "label": "İletişim",
+      "url": "/iletisim"
+    }
+  ]
+}

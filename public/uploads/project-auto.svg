@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#0f172a"/>
+  <rect x="0" y="380" width="800" height="140" fill="#1e293b"/>
+  <!-- Robot Arm 1 -->
+  <rect x="130" y="320" width="76" height="60" rx="6" fill="#475569"/>
+  <path d="M168 320L215 210L320 250" stroke="#ea580c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="215" cy="210" r="14" fill="#f8fafc"/>
+  <circle cx="320" cy="250" r="12" fill="#38bdf8"/>
+  <!-- Chassis Workpiece -->
+  <rect x="295" y="295" width="210" height="46" rx="8" fill="#64748b" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="330" y="341" width="140" height="39" fill="#334155"/>
+  <!-- Robot Arm 2 -->
+  <rect x="594" y="320" width="76" height="60" rx="6" fill="#475569"/>
+  <path d="M632 320L585 210L480 250" stroke="#ea580c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="585" cy="210" r="14" fill="#f8fafc"/>
+  <circle cx="480" cy="250" r="12" fill="#38bdf8"/>
+  <!-- Weld Sparks -->
+  <circle cx="320" cy="292" r="8" fill="#fde047"/>
+  <circle cx="480" cy="292" r="8" fill="#fde047"/>
+  <rect x="44" y="40" width="184" height="32" rx="16" fill="#1e293b" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="64" y="61" fill="#f8fafc" font-family="Arial, sans-serif" font-size="13" font-weight="bold">OTOMOTİV · BURSA</text>
+</svg>
