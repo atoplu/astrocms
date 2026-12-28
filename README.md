@@ -47,14 +47,20 @@ npm run preview  # Derlenen siteyi yerel olarak önizleme
 
 > **Not:** Node.js 22 (`.node-version`) gereklidir.
 
-## Cloudflare Pages Yayınlama (Deploy)
+## Cloudflare Yayınlama (Deploy)
 1. Projeyi bir GitHub (veya GitLab) deposuna gönderin.
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** adımını izleyin.
-3. Derleme ayarlarını girin:
-   - **Framework preset:** `Astro`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **NODE_VERSION:** `22` (otomatik olarak `.node-version` dosyasından okunur)
+2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Connect to Git** adımını izleyin.
+
+### Seçenek A: Cloudflare Workers Static Assets (Önerilen / `npx wrangler deploy`)
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- `wrangler.jsonc` içindeki `assets.directory: "./dist"` ve `not_found_handling: "404-page"` ayarları otomatik olarak kullanılır.
+
+### Seçenek B: Klasik Cloudflare Pages
+- **Framework preset:** `Astro`
+- **Build command:** `npm run build`
+- **Build output directory:** `dist` (veya deploy komutu olarak `npx wrangler pages deploy dist`)
+- **NODE_VERSION:** `22` (otomatik olarak `.node-version` dosyasından okunur)
 
 ## Sveltia CMS (`/admin`) Kurulumu
 1. `public/admin/config.yml` dosyasındaki `repo: KULLANICI_ADI/REPO_ADI`, `site_url` ve `display_url` alanlarını kendi bilgilerinizle güncelleyin.
