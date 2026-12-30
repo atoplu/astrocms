@@ -10,7 +10,7 @@ sections:
     text: 'Bursa Organize Sanayi Bölgesi, 2. Cadde No: 42, Nilüfer / Bursa'
     icon: map-pin
   - title: Satış ve Teklif Hattı
-    text: 'Telefon: +90 (224) 440 12 34 | E-posta: satis@demirmak.com.tr'
+    text: EMIRHAN BEY'E OPSIYONLANMISTIR.
     icon: phone
   - title: 7/24 Teknik Servis
     text: Acil servis talepleri ve uzaktan destek için servis@demirmak.com.tr adresine yazabilirsiniz.
